@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#d32f2f">
+    <title>오늘의 투자 멘탈 부적</title>
+    <style>
+        /* 기본 설정 */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* 모바일 터치 시 파란 박스 제거 */
+        }
+
+        :root {
+            --bg-color: #f0f2f5;
+            --container-bg: white;
+            --text-color: #333;
+            --subtitle-color: #5f6368;
+            --accent-color: #d32f2f;
+            --amulet-bg: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            --amulet-border: #ffca28;
+            --amulet-shadow: rgba(255, 202, 40, 0.2);
+            --button-bg: #d32f2f;
+            --button-text: white;
+            --button-shadow: rgba(211, 47, 47, 0.3);
+            --footer-color: #9aa0a6;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --subtitle-color: #a0a0a0;
+            --accent-color: #ff5252;
+            --amulet-bg: linear-gradient(135deg, #424242 0%, #303030 100%);
+            --amulet-border: #616161;
+            --amulet-shadow: rgba(0, 0, 0, 0.2);
+            --button-bg: #ff5252;
+            --button-text: #121212;
+            --button-shadow: rgba(255, 82, 82, 0.3);
+            --footer-color: #757575;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* 화면 전체 높이 사용 */
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s;
+        }
+
+        /* 메인 컨테이너 (카드) */
+        .container {
+            background-color: var(--container-bg);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            border: 1px solid var(--container-bg);
+            transition: all 0.3s ease;
+        }
+
+        /* 📱 모바일 전용 스타일 (화면 너비가 600px 이하일 때) */
+        @media (max-width: 600px) {
+            body {
+                padding: 0;
+                align-items: flex-start; /* 위쪽부터 채움 */
+                background-color: var(--container-bg);
+            }
+            
+            .container {
+                height: 100vh; /* 전체 화면 높이 */
+                max-width: 100%;
+                border-radius: 0;
+                box-shadow: none;
+                border: none;
+                display: flex;
+                flex-direction: column;
+                justify-content: center; /* 내용 중앙 정렬 */
+                padding: 20px;
+            }
+        }
+
+        /* 타이틀 스타일 */
+        h1 {
+            color: var(--accent-color);
+            font-size: 26px;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            word-break: keep-all;
+        }
+
+        .subtitle {
+            color: var(--subtitle-color);
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* 부적 결과 카드 */
+        .amulet-card {
+            background: var(--amulet-bg);
+            border: 2px solid var(--amulet-border);
+            border-radius: 20px;
+            padding: 40px 20px;
+            min-height: 180px; /* 높이 확보 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px var(--amulet-shadow);
+            position: relative;
+        }
+
+        .amulet-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-color);
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        /* 버튼 스타일 (앱 버튼처럼 큼직하게) */
+        .draw-btn {
+            background-color: var(--button-bg);
+            color: var(--button-text);
+            border: none;
+            padding: 18px 0;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px var(--button-shadow);
+            transition: transform 0.1s, background-color 0.2s;
+            user-select: none; /* 텍스트 선택 방지 */
+        }
+
+        .draw-btn:active {
+            transform: scale(0.98); /* 누를 때 살짝 작아짐 */
+        }
+
+        /* 애니메이션 */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .footer {
+            margin-top: auto; /* 하단 고정 */
+            padding-top: 30px;
+            font-size: 13px;
+            color: var(--footer-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div>
+            <h1>💰 오늘의 투자<br>멘탈 부적</h1>
+            <p class="subtitle">불안한 장세, 당신을 위한<br>한 줄 조언을 확인하세요.</p>
+        </div>
+
+        <div class="amulet-card">
+            <div class="amulet-text" id="result-area">
+                ❓ 아래 버튼을 눌러<br>운세를 확인하세요
+            </div>
+        </div>
+
+        <button class="draw-btn" onclick="drawFortune()">🧧 부적 뽑기</button>
+        
+        <div class="footer">
+            <span>© 2026 Mental Amulet Service</span>
+            <button class="theme-toggle" id="theme-toggle">🌙</button>
+        </div>
+    </div>
+
+    <script>
+        const fortunes = [
+            "🧘‍♀️ 오늘은 '뇌동매매 금지'의 날. 손가락을 묶어두세요.",
+            "💎 '존버'는 승리합니다. 당신의 인내심을 믿으세요.",
+            "📈 떡상 기원 부적! 오늘은 계좌가 빨갛게 물들 것입니다.",
+            "😌 시장의 소음(Noise)을 차단하세요. 당신의 원래 계획이 맞습니다.",
+            "☕️ 오늘은 HTS 끄고 커피나 한잔하시죠. 때로는 관망이 최고의 투자입니다.",
+            "💰 동쪽에서 귀인(배당금)이 찾아올 운세입니다.",
+            "📉 공포에 사서 환희에 팔아라. 오늘은 공포를 즐길 때입니다.",
+            "🚀 오늘 당신이 매수하는 종목이 미래의 텐배거(10루타)가 될지어다.",
+            "🐢 천천히 부자가 되기로 마음먹으면, 오히려 빨리 부자가 됩니다.",
+            "🤑 월급이 스쳐 지나가더라도 슬퍼 마세요. 우리에겐 주식이 있잖아요.",
+            "🧱 포트폴리오 리밸런싱의 기운이 느껴집니다. 비중을 점검해 보세요.",
+            "🧚 오늘은 '물타기' 요정이 당신을 도울 것입니다. 평단가를 낮출 기회!",
+            "🙅‍♂️ '내가 팔면 오른다'는 저주가 오늘은 풀렸습니다. 안심하세요.",
+            "🎁 뜻밖의 꽁돈(공모주 배정 등)이 생길 수 있는 하루입니다.",
+            "☀️ 먹구름 뒤엔 항상 햇살이 있습니다. 지금의 하락장을 견디세요.",
+            "👑 당신은 투자의 신입니다. 자신감을 가지세요! (단, 신용미수는 금물)",
+            "💸 오늘은 충동구매를 참으면 그 돈이 주식 시드가 될 운명입니다.",
+            "🔭 나무를 보지 말고 숲을 보세요. 거시 경제 흐름이 당신 편입니다.",
+            "🙏 기도 매매법 1일 차. 간절히 원하면 이루어질 것입니다.",
+            "🍾 익절은 언제나 옳습니다. 오늘은 작은 수익이라도 확정 지어볼까요?",
+            "📱 알림 설정을 끄세요. 시세 확인 횟수를 줄이면 수익률이 올라갑니다.",
+            "👵 할머니가 말씀하셨죠. 우량주는 배신하지 않는단다.",
+            "🌪️ 폭락장이 와도 솟아날 구멍은 있습니다. 헷지(Hedge) 수단을 찾아보세요.",
+            "💡 번뜩이는 투자 아이디어가 떠오를 하루. 메모를 준비하세요.",
+            "🤝 오늘은 주변 사람의 투자 권유를 조심하세요. 본인의 판단이 중요합니다.",
+            "🏦 ISA 계좌의 비과세 혜택이 당신을 부자로 이끌어 줄 것입니다.",
+            "🗽 미국 주식 시장의 기운이 당신을 감싸고 있습니다.",
+            "🇰🇷 오늘은 K-주식의 저력을 믿어볼 때입니다. 파이팅!",
+            "💤 잠자는 동안에도 돈이 들어오는 시스템을 만들고 계신가요? 잘하고 있습니다.",
+            "🍀 이 부적을 본 당신, 오늘 하루 행운이 가득할 것입니다."
+        ];
+
+        function drawFortune() {
+            const resultArea = document.getElementById('result-area');
+            
+            // 랜덤 뽑기
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+            const selectedFortune = fortunes[randomIndex];
+            
+            // 애니메이션 리셋 및 적용
+            resultArea.style.animation = 'none';
+            resultArea.offsetHeight; /* trigger reflow */
+            resultArea.style.animation = 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            
+            resultArea.innerHTML = selectedFortune;
+        }
+
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        } else {
+            themeToggle.textContent = '🌙';
+        }
+    </script>
+</body>
+</html>
